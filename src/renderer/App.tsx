@@ -395,23 +395,20 @@ export const App: React.FC = () => {
 
   const activeWorkspace = workspaces.find((w) => w.id === activeWorkspaceId);
 
-  const isPrimaryCanvasOrTabs =
-    sidebarSection === 'canvas' && (viewMode === 'canvas' || viewMode === 'tabs');
-
   const renderMainSurface = () => {
     if (viewMode === 'tabs' && sidebarSection === 'canvas') {
       return <TabStripView />;
     }
-    if (sidebarSection === 'compare' || viewMode === 'compare') {
+    if (sidebarSection === 'compare') {
       return <CompareView />;
     }
-    if (sidebarSection === 'scraper' || viewMode === 'scraper') {
+    if (sidebarSection === 'scraper') {
       return <ScraperView />;
     }
-    if (sidebarSection === 'automations' || viewMode === 'automation') {
+    if (sidebarSection === 'automations') {
       return <AutomationView />;
     }
-    if (sidebarSection === 'canvas' || isPrimaryCanvasOrTabs) {
+    if (sidebarSection === 'canvas') {
       return <SpatialCanvas />;
     }
     return <SecondaryViews />;

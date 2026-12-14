@@ -655,15 +655,24 @@ export class SpatialViewManager {
         if (!card || !rect || rect.width < 40 || rect.height < 40) continue;
         const managed = this.ensureCardView(card);
         this.attachView(managed);
-        managed.view.setBounds({
+        const targetBounds = {
           x: Math.round(rect.x),
           y: Math.round(rect.y),
           width: Math.round(rect.width),
           height: Math.round(rect.height)
-        });
+        };
+        const wasHidden = !managed.isVisible;
+        managed.view.setBounds(targetBounds);
+        managed.lastBoundsKey = `${targetBounds.x},${targetBounds.y},${targetBounds.width},${targetBounds.height}`;
         managed.view.webContents.setZoomFactor(1);
         managed.status = 'live';
         this.setViewVisible(managed, !payload.overlayActive);
+        if (!payload.overlayActive) {
+          this.win.contentView.addChildView(managed.view);
+          if (wasHidden || !managed.view.webContents.isDestroyed()) {
+            managed.view.webContents.invalidate();
+          }
+        }
       }
       return;
     }
@@ -879,7 +888,14 @@ export class SpatialViewManager {
         height: Math.round(payload.viewportRect.height)
       });
     }
+    const wasHidden = !managed.isVisible;
     this.setViewVisible(managed, true);
+    if (wasHidden) {
+      this.win.contentView.addChildView(managed.view);
+    }
+    if (!managed.view.webContents.isDestroyed()) {
+      managed.view.webContents.invalidate();
+    }
   }
 
   private ensureTabView(tab: BrowserTab): ManagedTabView {
