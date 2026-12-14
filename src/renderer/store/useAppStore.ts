@@ -609,8 +609,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     get().pushUndo();
     const { activeWorkspaceId, objects, camera, canvasViewportSize } = get();
     const websiteCount = objects.filter((o) => o.type === 'website').length;
-    const cardW = Math.min(1080, Math.max(740, canvasViewportSize.width - 220));
-    const cardH = Math.min(720, Math.max(500, canvasViewportSize.height - 170));
+    const cardW = Math.min(1180, Math.max(740, canvasViewportSize.width - 220));
+    const cardH = Math.min(760, Math.max(520, canvasViewportSize.height - 170));
     const gap = 48;
     const spawnX = x ?? Math.round(32 + (websiteCount % 3) * (cardW + gap));
     const spawnY = y ?? Math.round(24 + Math.floor(websiteCount / 3) * (cardH + gap));
@@ -680,9 +680,9 @@ export const useAppStore = create<AppState>((set, get) => ({
     if (!sites.length) return [];
     get().pushUndo();
     const { activeWorkspaceId, objects, canvasViewportSize } = get();
-    const cardW = 460;
-    const cardH = 540;
-    const gap = 34;
+    const cardW = Math.min(1160, Math.max(1060, canvasViewportSize.width - 80));
+    const cardH = Math.min(760, Math.max(680, canvasViewportSize.height - 80));
+    const gap = 56;
     const cols = sites.length <= 3 ? sites.length : Math.min(4, Math.ceil(Math.sqrt(sites.length)));
     const baseY =
       originWorld?.y ??
@@ -724,7 +724,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const fitZoom = Math.min(
       1,
       Math.max(
-        0.38,
+        0.24,
         Math.min(
           (canvasViewportSize.width - 56) / spanW,
           (canvasViewportSize.height - 96) / spanH
