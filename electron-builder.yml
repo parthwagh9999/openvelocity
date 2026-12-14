@@ -1,0 +1,53 @@
+appId: com.openvelocity.browser
+productName: OpenVelocity
+copyright: Copyright © 2026 OpenVelocity Contributors
+asar: true
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**/*
+  - package.json
+  - '!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}'
+  - '!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}'
+extraResources:
+  - from: drizzle
+    to: drizzle
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+    - target: portable
+      arch:
+        - x64
+  artifactName: OpenVelocity-${version}-win-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+mac:
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  artifactName: OpenVelocity-${version}-mac-${arch}.${ext}
+linux:
+  category: Network;WebBrowser
+  target:
+    - AppImage
+    - deb
+    - rpm
+  artifactName: OpenVelocity-${version}-linux-${arch}.${ext}
+publish:
+  provider: github
+  owner: openvelocity
+  repo: openvelocity

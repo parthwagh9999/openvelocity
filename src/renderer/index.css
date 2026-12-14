@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --ov-bg-primary: #141619;
+  --ov-bg-secondary: #1b1e23;
+  --ov-bg-tertiary: #23272e;
+  --ov-surface-primary: #1c1f24;
+  --ov-surface-secondary: #23272f;
+  --ov-surface-elevated: #2a2f3a;
+  --ov-text-primary: #f1f5f9;
+  --ov-text-secondary: #cbd5e1;
+  --ov-text-muted: #94a3b8;
+  --ov-border-primary: #2d333d;
+  --ov-border-secondary: #3b4250;
+  --ov-accent-primary: #3b82f6;
+  --ov-accent-secondary: rgba(59, 130, 246, 0.16);
+  --ov-accent-hover: #60a5fa;
+  --ov-accent-text: #ffffff;
+  --ov-focus-ring: rgba(96, 165, 250, 0.45);
+  --ov-selection-bg: rgba(59, 130, 246, 0.22);
+  --ov-canvas-bg: #121417;
+  --ov-canvas-grid: #232730;
+  --ov-card-bg: #1b1e24;
+  --ov-card-header: #22262e;
+  --ov-connector: #60a5fa;
+  --ov-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+  --ov-scrollbar-thumb: #3b4250;
+  --ov-danger: #ef4444;
+  --ov-success: #22c55e;
+  --ov-warning: #f59e0b;
+  --ov-gradient-accent: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--ov-bg-primary);
+  color: var(--ov-text-primary);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ov-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--ov-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.ov-drag-region {
+  -webkit-app-region: drag;
+}
+
+.ov-no-drag {
+  -webkit-app-region: no-drag;
+}

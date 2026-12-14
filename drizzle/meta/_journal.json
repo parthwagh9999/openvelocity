@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797183103596,
+      "tag": "0000_short_the_spike",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797226629445,
+      "tag": "0001_sudden_killer_shrike",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797228234169,
+      "tag": "0002_nervous_pet_avengers",
+      "breakpoints": true
+    }
+  ]
+}

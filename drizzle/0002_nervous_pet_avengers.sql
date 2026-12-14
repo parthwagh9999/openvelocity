@@ -1,0 +1,1 @@
+ALTER TABLE `connections` ADD `source_anchor_json` text;
