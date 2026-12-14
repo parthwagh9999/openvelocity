@@ -57,6 +57,74 @@ describe('AutoLayoutEngine, Security Guards & Scraper Exporters', () => {
     }
   });
 
+  it('computes non-overlapping positions across all 7 layout presets even with mixed/tall cards and locked obstacles', () => {
+    const sized = (
+      id: string,
+      width: number,
+      height: number,
+      createdAt: number,
+      opts?: { isMinimized?: boolean; isLocked?: boolean; x?: number; y?: number }
+    ): CanvasObject => ({
+      ...makeObj(id, createdAt),
+      width,
+      height,
+      isMinimized: Boolean(opts?.isMinimized),
+      isLocked: Boolean(opts?.isLocked),
+      x: opts?.x ?? 0,
+      y: opts?.y ?? 0
+    });
+
+    const objs = [
+      sized('c1', 1180, 820, 1),
+      sized('c2', 928, 3200, 2),
+      sized('c3', 560, 520, 3),
+      sized('c4', 840, 700, 4, { isMinimized: true }),
+      sized('c5', 1040, 760, 5),
+      sized('c6', 720, 640, 6),
+      sized('locked', 500, 400, 7, { isLocked: true, x: 420, y: 120 })
+    ];
+    const modes: AutoLayoutMode[] = [
+      'grid',
+      'horizontal',
+      'vertical',
+      'mindmap',
+      'hierarchical',
+      'comparison',
+      'timeline'
+    ];
+
+    for (const m of modes) {
+      const positions = computeAutoLayout(objs, m);
+      expect(positions).toHaveLength(6);
+
+      const rectMap = new Map(
+        objs.map((o) => {
+          const p = positions.find((pos) => pos.id === o.id);
+          return [
+            o.id,
+            {
+              x: p ? p.x : o.x,
+              y: p ? p.y : o.y,
+              w: p?.width ?? o.width,
+              h: o.isMinimized ? 40 : (p?.height ?? o.height)
+            }
+          ];
+        })
+      );
+
+      const allIds = objs.map((o) => o.id);
+      for (let i = 0; i < allIds.length; i++) {
+        for (let j = i + 1; j < allIds.length; j++) {
+          const a = rectMap.get(allIds[i])!;
+          const b = rectMap.get(allIds[j])!;
+          const overlaps =
+            a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+          expect(overlaps, `Preset "${m}" overlapped ${allIds[i]} and ${allIds[j]}`).toBe(false);
+        }
+      }
+    }
+  });
+
   it('deduplicates and exports records across CSV, TXT, HTML, and XLSX', async () => {
     const raw = [
       { Name: 'OpenVelocity', Price: '$0' },

@@ -170,8 +170,16 @@ test('verifies adding, dragging, 8-way resizing, minimize/maximize/pin/duplicate
     await win.getByTitle('Zoom In').click();
     await expect(win.getByTitle('Reset Zoom (100%)')).toHaveText('98%');
 
-    // 7. CLOSING CARDS
+    // 7. CLOSING CARDS (both via card header and Left Floating Card Dock)
     const cardsToClose = win.locator('[data-testid^="website-card-"]');
+    const secondCardId = (await cardsToClose.last().getAttribute('data-testid'))!.replace('website-card-', '');
+    await win.getByTestId(`dock-item-${secondCardId}`).hover();
+    await win.getByTestId(`dock-close-${secondCardId}`).click();
+    await win.waitForTimeout(250);
+    expect(await cardsToClose.count()).toBe(1);
+    await cardsToClose.first().getByTitle('Duplicate').click();
+    await win.waitForTimeout(250);
+    expect(await cardsToClose.count()).toBe(2);
     await cardsToClose.last().getByTitle('Close Card').click();
     await win.waitForTimeout(250);
     expect(await cardsToClose.count()).toBe(1);

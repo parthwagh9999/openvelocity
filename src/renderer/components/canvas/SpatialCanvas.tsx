@@ -483,7 +483,7 @@ export const SpatialCanvas: React.FC = () => {
   const applyAutoLayout = async (mode: AutoLayoutMode) => {
     setLayoutMenuOpen(false);
     pushUndo();
-    const positions = computeAutoLayout(objects, mode);
+    const positions = computeAutoLayout(objects, mode, 44, connections);
     for (const p of positions) {
       updateObjectLocal(p.id, p);
       await commitObjectPatch(p.id, p);
@@ -956,7 +956,7 @@ export const SpatialCanvas: React.FC = () => {
           <div
             data-testid="canvas-card-dock"
             onMouseDown={(e) => e.stopPropagation()}
-            className="absolute top-1/2 left-3 z-30 flex max-h-[65%] -translate-y-1/2 flex-col gap-1.5 overflow-y-auto rounded-2xl border p-1.5 backdrop-blur-md"
+            className="absolute top-1/2 left-3 z-30 flex max-h-[65%] -translate-y-1/2 flex-col gap-2 overflow-y-auto rounded-2xl border p-2 backdrop-blur-md"
             style={{
               backgroundColor: 'var(--ov-surface-elevated)',
               borderColor: 'var(--ov-border-primary)',
@@ -971,36 +971,75 @@ export const SpatialCanvas: React.FC = () => {
                   focusedCardId === card.id || selectedObjectIds.includes(card.id);
                 const title = rt?.title || card.title || card.url || 'Website';
                 return (
-                  <button
-                    key={card.id}
-                    type="button"
-                    title={`${title}${rt?.url || card.url ? `\n${rt?.url || card.url}` : ''}`}
-                    onClick={() => focusCardInView(card.id, { toggleOut: false })}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-transform hover:scale-105"
-                    style={{
-                      backgroundColor: isActive
-                        ? 'var(--ov-accent-secondary)'
-                        : 'var(--ov-surface-primary)',
-                      borderColor: isActive
-                        ? 'var(--ov-accent-primary)'
-                        : 'var(--ov-border-primary)'
-                    }}
-                  >
-                    {rt?.faviconUrl || card.faviconUrl ? (
-                      <img
-                        src={rt?.faviconUrl || card.faviconUrl || ''}
-                        alt=""
-                        className="h-4 w-4 rounded-sm"
-                      />
-                    ) : (
-                      <Globe
-                        size={14}
-                        style={{
-                          color: isActive ? 'var(--ov-accent-primary)' : 'var(--ov-text-muted)'
-                        }}
-                      />
-                    )}
-                  </button>
+                  <div key={card.id} className="group relative flex shrink-0 items-center justify-center">
+                    <button
+                      type="button"
+                      data-testid={`dock-item-${card.id}`}
+                      title={`${title}${rt?.url || card.url ? `\n${rt?.url || card.url}` : ''}\nMiddle-click or × to close`}
+                      onClick={() => focusCardInView(card.id, { toggleOut: false })}
+                      onAuxClick={(e) => {
+                        if (e.button === 1) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          void deleteObjectById(card.id);
+                        }
+                      }}
+                      onContextMenu={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedObjectIds([card.id]);
+                        setContextMenu({
+                          x: e.clientX,
+                          y: e.clientY,
+                          worldX: card.x,
+                          worldY: card.y,
+                          cardId: card.id
+                        });
+                      }}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-transform hover:scale-105"
+                      style={{
+                        backgroundColor: isActive
+                          ? 'var(--ov-accent-secondary)'
+                          : 'var(--ov-surface-primary)',
+                        borderColor: isActive
+                          ? 'var(--ov-accent-primary)'
+                          : 'var(--ov-border-primary)'
+                      }}
+                    >
+                      {rt?.faviconUrl || card.faviconUrl ? (
+                        <img
+                          src={rt?.faviconUrl || card.faviconUrl || ''}
+                          alt=""
+                          className="h-4 w-4 rounded-sm"
+                        />
+                      ) : (
+                        <Globe
+                          size={14}
+                          style={{
+                            color: isActive ? 'var(--ov-accent-primary)' : 'var(--ov-text-muted)'
+                          }}
+                        />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      data-testid={`dock-close-${card.id}`}
+                      aria-label={`Close ${title}`}
+                      title={`Close ${title}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void deleteObjectById(card.id);
+                      }}
+                      className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus:opacity-100"
+                      style={{
+                        backgroundColor: 'var(--ov-surface-elevated)',
+                        borderColor: 'var(--ov-border-primary)',
+                        color: 'var(--ov-text-secondary)'
+                      }}
+                    >
+                      <X size={9} />
+                    </button>
+                  </div>
                 );
               })}
           </div>
