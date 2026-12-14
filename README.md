@@ -22,6 +22,8 @@ npm install
 npm run dev
 ```
 
+On Windows, double-click [Launch-OpenVelocity.bat](Launch-OpenVelocity.bat) to install dependencies (if needed), build on first launch, and open OPENVELOCITY in one click (`Launch-OpenVelocity.bat --rebuild` forces a fresh build).
+
 ## Scripts
 
 - `npm run dev` — Start OPENVELOCITY in development mode
